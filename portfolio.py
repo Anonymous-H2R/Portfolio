@@ -1,6 +1,6 @@
 """
 Hitik Mehuriya — Portfolio
-Run: streamlit run portfolio_fixed.py
+Run: streamlit run portfolio_responsive.py
 """
 import streamlit as st
 
@@ -11,12 +11,10 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# ─── GLOBAL CSS ───────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;700;800&display=swap');
 
-/* Global reset */
 html, body, [class*="css"], .stApp {
     background-color: #0a0c0f !important;
     color: #c9d4e0 !important;
@@ -24,10 +22,8 @@ html, body, [class*="css"], .stApp {
     font-size: 13px !important;
 }
 
-/* Hide Streamlit chrome */
 #MainMenu, footer, header { visibility: hidden; }
 
-/* Remove Streamlit's default padding but keep our own via section-wrap */
 .block-container {
     padding: 0 !important;
     max-width: 100% !important;
@@ -53,6 +49,8 @@ div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; }
     align-items: center;
     justify-content: space-between;
     backdrop-filter: blur(12px);
+    flex-wrap: wrap;
+    gap: 10px;
 }
 .topbar-left { display: flex; align-items: center; gap: 14px; }
 .api-badge {
@@ -70,9 +68,8 @@ div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; }
     font-weight: 800;
     color: #e8edf5;
 }
-
 .topbar-sub { font-size: 11px; color: #4a5568; }
-.topbar-nav { display: flex; gap: 4px; }
+.topbar-nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nav-link {
     font-size: 11px;
     color: #4a5568;
@@ -84,20 +81,14 @@ div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; }
     transition: all 0.2s;
 }
 .nav-link:hover { color: #f59e0b !important; border-color: #263040; background: rgba(245,158,11,0.08); }
-
-a.nav-link,
-a.nav-link:link,
-a.nav-link:visited,
-.topbar a,
-.topbar a:link,
-.topbar a:visited {
+a.nav-link, a.nav-link:link, a.nav-link:visited,
+.topbar a, .topbar a:link, .topbar a:visited {
     color: #4a5568 !important;
     text-decoration: none !important;
     font-size: 11px !important;
     font-family: 'JetBrains Mono', monospace !important;
 }
-a.nav-link:hover,
-.topbar a:hover {
+a.nav-link:hover, .topbar a:hover {
     color: #f59e0b !important;
     text-decoration: none !important;
 }
@@ -113,6 +104,7 @@ a.nav-link:hover,
     padding: 4px 12px;
     border-radius: 100px;
     background: rgba(34,211,160,0.06);
+    white-space: nowrap;
 }
 .status-dot {
     width: 7px; height: 7px;
@@ -120,11 +112,11 @@ a.nav-link:hover,
     background: #22d3a0;
     animation: pulse 2s infinite;
     display: inline-block;
+    flex-shrink: 0;
 }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
 
 /* ── SECTIONS ── */
-/* section-wrap provides the left/right padding and centers content */
 .section-wrap {
     max-width: 1100px;
     margin: 0 auto;
@@ -133,7 +125,6 @@ a.nav-link:hover,
 }
 
 /* ── HERO ── */
-
 .hero-wrap {
     max-width: 1100px;
     margin: 0 auto;
@@ -179,6 +170,7 @@ a.nav-link:hover,
     position: relative;
     overflow: hidden;
     margin-bottom: 20px;
+    overflow-x: auto;
 }
 .json-block::before {
     content: '';
@@ -196,6 +188,7 @@ a.nav-link:hover,
     padding-bottom: 12px;
     border-bottom: 1px solid #1e2730;
     font-size: 12px;
+    flex-wrap: wrap;
 }
 .method-get {
     background: rgba(96,165,250,0.12);
@@ -221,17 +214,14 @@ a.nav-link:hover,
 .json-path span { color: #c9d4e0; }
 .status-200 { color: #22d3a0; margin-left: auto; font-size: 11px; }
 
-/* JSON body: div-per-line approach avoids Streamlit collapsing <pre> newlines */
 .json-body {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
     line-height: 1.9;
     background: transparent;
+    overflow-x: auto;
 }
-.jl {
-    display: block;
-    white-space: nowrap;
-}
+.jl { display: block; white-space: nowrap; }
 .jl-i1 { padding-left: 24px; }
 .jl-i2 { padding-left: 48px; }
 .jp { color: #6b7a8d; }
@@ -241,7 +231,12 @@ a.nav-link:hover,
 .jb { color: #22d3a0; }
 
 /* ── STAT CARDS ── */
-.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
 .stat-card {
     background: #0f1318;
     border: 1px solid #1e2730;
@@ -272,8 +267,9 @@ a.nav-link:hover,
     padding: 8px 16px;
     font-size: 13px;
     color: #c9d4e0;
+    white-space: nowrap;
 }
-.section-line { flex: 1; height: 1px; background: #1e2730; }
+.section-line { flex: 1; height: 1px; background: #1e2730; min-width: 20px; }
 
 /* ── EXP CARD ── */
 .exp-card {
@@ -286,8 +282,14 @@ a.nav-link:hover,
     transition: transform 0.2s;
 }
 .exp-card:hover { transform: translateX(4px); }
-.exp-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-/* FIX 9: exp-company, exp-role, exp-date, bullet were all 21px — should match HTML's 11-16px */
+.exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 .exp-company {
     font-family: 'Syne', sans-serif;
     font-size: 16px;
@@ -303,16 +305,29 @@ a.nav-link:hover,
     padding: 3px 8px;
     border-radius: 4px;
     text-align: right;
+    white-space: nowrap;
 }
-.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; padding: 0; }
+.exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 0;
+}
 .exp-bullets li {
     font-size: 12px;
     color: #6b7a8d;
-    display: flex;
-    gap: 8px;
     line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
 }
-.exp-bullets li::before { content: '▸'; color: #f59e0b; flex-shrink: 0; }
+.exp-bullets li::before {
+    content: '▸';
+    color: #f59e0b;
+    position: absolute;
+    left: 0;
+}
 .exp-bullets li strong { color: #22d3a0; font-weight: 400; }
 
 /* ── TAG ── */
@@ -332,15 +347,12 @@ a.nav-link:hover,
 .tag-blue  { border-color: rgba(96,165,250,0.3); color: #60a5fa; background: rgba(96,165,250,0.07); }
 
 /* ── PROJECT CARD ── */
-.projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
 .proj-card {
     background: #0f1318;
     border: 1px solid #1e2730;
     border-radius: 8px;
     padding: 22px;
     transition: all 0.2s;
-    position: relative;
-    overflow: hidden;
 }
 .proj-card:hover { border-color: #92600a; background: #141920; }
 .proj-name {
@@ -349,7 +361,6 @@ a.nav-link:hover,
     font-weight: 700;
     color: #e8edf5;
     margin-bottom: 8px;
-    margin-right: 60px;
 }
 .proj-name.amber { color: #f59e0b; }
 .proj-card-header {
@@ -390,6 +401,44 @@ a.nav-link:hover,
 }
 .skill-list { display: flex; flex-wrap: wrap; gap: 5px; }
 
+/* ── EDUCATION ── */
+.edu-card {
+    background: #0f1318;
+    border: 1px solid #1e2730;
+    border-left: 3px solid #22d3a0;
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin-bottom: 14px;
+    transition: transform 0.2s;
+}
+.edu-card:hover { transform: translateX(4px); }
+.edu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #e8edf5;
+    margin-bottom: 4px;
+}
+.edu-school { font-size: 11px; color: #22d3a0; letter-spacing: 0.04em; margin-bottom: 6px; }
+.edu-meta { font-size: 11px; color: #6b7a8d; }
+.edu-gpa {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #22d3a0;
+    text-align: right;
+    line-height: 1;
+}
+.edu-gpa-label { font-size: 9px; color: #4a5568; text-transform: uppercase; letter-spacing: 0.08em; text-align: right; margin-top: 2px; }
+
 /* ── CONTACT ── */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .contact-card {
@@ -405,22 +454,13 @@ a.nav-link:hover,
     cursor: pointer;
 }
 .contact-card:hover { border-color: #92600a; background: rgba(245,158,11,0.04); }
-a.contact-card,
-a.contact-card:link,
-a.contact-card:visited {
+a.contact-card, a.contact-card:link, a.contact-card:visited {
     color: #c9d4e0 !important;
     text-decoration: none !important;
 }
 a.contact-card:hover { text-decoration: none !important; }
-.contact-card .contact-label,
-.contact-card .contact-val,
-.contact-card .contact-icon {
-    color: inherit !important;
-    text-decoration: none !important;
-}
-
-.contact-val { color: #c9d4e0 !important; text-decoration: none !important; }
-.contact-label { color: #4a5568 !important; text-decoration: none !important; }
+.contact-val { color: #c9d4e0 !important; text-decoration: none !important; font-size: 13px; }
+.contact-label { color: #4a5568 !important; text-decoration: none !important; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
 .contact-icon {
     width: 38px; height: 38px;
     background: #141920;
@@ -432,10 +472,9 @@ a.contact-card:hover { text-decoration: none !important; }
     font-size: 16px;
     flex-shrink: 0;
 }
-.contact-label { font-size: 10px; color: #4a5568; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
-.contact-val { font-size: 13px; color: #c9d4e0; }
+
 /* ── PROMPT LINE ── */
-.prompt { font-size: 12px; color: #4a5568; margin-bottom: 10px; }
+.prompt { font-size: 12px; color: #4a5568; margin-bottom: 10px; word-break: break-all; }
 .prompt .ps1  { color: #22d3a0; }
 .prompt .host { color: #f59e0b; }
 .prompt .cmd  { color: #c9d4e0; }
@@ -455,6 +494,91 @@ a.contact-card:hover { text-decoration: none !important; }
     animation: blink 1s step-end infinite;
 }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── WIP CARD ── */
+.proj-card-wip {
+    background: #0f1318;
+    border: 1px solid #1e2730;
+    border-radius: 8px;
+    padding: 22px;
+    transition: all 0.2s;
+}
+.proj-card-wip:hover { border-color: #92600a; background: rgba(245,158,11,0.04); }
+.proj-badge-wip {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(245,158,11,0.2);
+    color: #f59e0b;
+    border: 1px solid #92600a;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════ */
+
+/* Tablet: ≤ 900px */
+@media (max-width: 900px) {
+    .topbar {
+        padding: 12px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .topbar-nav { gap: 2px; }
+    .nav-link { padding: 4px 8px; font-size: 10px !important; }
+
+    .hero-wrap { padding: 48px 24px 48px; }
+    .hero-name { font-size: 56px; }
+    .section-wrap { padding: 48px 24px; }
+
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+
+    .projects-outer { padding: 48px 24px 0; }
+    .projects-bottom-border { padding: 0 24px; }
+    div[data-testid="stHorizontalBlock"] { padding: 0 24px !important; }
+}
+
+/* Mobile: ≤ 600px */
+@media (max-width: 600px) {
+    .topbar {
+        padding: 10px 16px;
+    }
+    .topbar-nav { display: none; } /* hide nav on very small screens */
+    .status-pill { font-size: 10px; padding: 3px 8px; }
+
+    .hero-wrap { padding: 32px 16px 40px; }
+    .hero-name { font-size: 40px; letter-spacing: -0.02em; }
+    .hero-tagline { font-size: 12px; }
+    .section-wrap { padding: 36px 16px; }
+
+    .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-val { font-size: 26px; }
+
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .exp-card { padding: 16px; }
+    .exp-company { font-size: 14px; }
+    .edu-card { padding: 16px; }
+    .edu-degree { font-size: 13px; }
+
+    .projects-outer { padding: 36px 16px 0; }
+    .projects-bottom-border { padding: 0 16px; }
+    div[data-testid="stHorizontalBlock"] { padding: 0 16px !important; flex-direction: column !important; }
+    div[data-testid="stHorizontalBlock"] > div { width: 100% !important; }
+
+    .json-body { font-size: 10px; }
+    .jl-i1 { padding-left: 14px; }
+    .jl-i2 { padding-left: 28px; }
+
+    .proj-card, .proj-card-wip { padding: 16px; }
+    .proj-name { font-size: 13px; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -509,7 +633,6 @@ st.markdown("""
   <div class="jl jl-i1"><span class="jk">"name"</span><span class="jp">:</span>               <span class="js">"Hitik Mehuriya"</span><span class="jp">,</span></div>
   <div class="jl jl-i1"><span class="jk">"status"</span><span class="jp">:</span>             <span class="js">"Seeking New Grad Backend / Data Platform roles"</span><span class="jp">,</span></div>
   <div class="jl jl-i1"><span class="jk">"location"</span><span class="jp">:</span>           <span class="js">"Ontario, Canada"</span><span class="jp">,</span></div>
-
   <div class="jl jl-i1"><span class="jk">"education"</span><span class="jp">:</span> {</div>
   <div class="jl jl-i2"><span class="jk">"degree"</span><span class="jp">:</span>           <span class="js">"Masters in Software Engineering"</span><span class="jp">,</span></div>
   <div class="jl jl-i2"><span class="jk">"institution"</span><span class="jp">:</span>      <span class="js">"Carleton University"</span><span class="jp">,</span></div>
@@ -537,26 +660,21 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-
 import streamlit.components.v1 as components
 components.html("""
 <script>
 (function() {
   const cmd = 'curl -X GET https://hitik.dev/api/about';
-  const speed = 45; // ms per character
-
+  const speed = 45;
   function typeInto(el, cursor, text, i) {
     if (!el) return;
     if (i <= text.length) {
       el.textContent = text.slice(0, i);
       setTimeout(function() { typeInto(el, cursor, text, i + 1); }, speed);
     } else {
-      // Done typing — hide the inline cursor, let the hero-name cursor blink
       if (cursor) cursor.style.display = 'none';
     }
   }
-
-  // The component lives in an iframe; we need to reach the parent document
   function run() {
     var doc = window.parent.document;
     var el  = doc.getElementById('typing-cmd');
@@ -565,7 +683,6 @@ components.html("""
       el.textContent = '';
       typeInto(el, cur, cmd, 0);
     } else {
-      // Retry until Streamlit has rendered the element
       setTimeout(run, 100);
     }
   }
@@ -578,9 +695,7 @@ components.html("""
 st.markdown("""
 <div class="section-wrap" id="experience">
   <div class="section-header">
-    <div class="endpoint-label">
-      <span class="method-get">GET</span> /experience
-    </div>
+    <div class="endpoint-label"><span class="method-get">GET</span> /experience</div>
     <div class="section-line"></div>
   </div>
 
@@ -619,7 +734,7 @@ st.markdown("""
     </div>
     <ul class="exp-bullets">
       <li>Contributed to designing and developing dynamic e-commerce websites and web applications, fetching APIs and user-friendly dashboards</li>
-      <li>Built key frontend components using React.js, enhancing UI responsiveness and cross-browser compatibility, strengthened experience in API integration, authentication, and UI interactivity </li>
+      <li>Built key frontend components using React.js, enhancing UI responsiveness and cross-browser compatibility, strengthened experience in API integration, authentication, and UI interactivity</li>
       <li>Wrote optimized, modular code for a live COVID-19 case tracker dashboard &rarr; <strong>15% frontend load time improvement</strong></li>
     </ul>
     <div class="tag-row">
@@ -634,14 +749,8 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ─── PROJECTS ─────────────────────────────────────────────────────────────────
-# Projects section uses st.columns instead of a single big HTML block.
-# Streamlit has a bug where large unsafe_allow_html strings get rendered as raw
-# text instead of HTML. Splitting into per-card st.markdown calls fixes this.
-
 st.markdown("""
 <style>
-/* Projects section outer wrapper — matches section-wrap but without border-bottom
-   since st.columns adds its own spacing below */
 .projects-outer {
     max-width: 1100px;
     margin: 0 auto;
@@ -654,40 +763,10 @@ st.markdown("""
     border-bottom: 1px solid #1e2730;
     height: 32px;
 }
-/* Keep columns flush with section padding */
 div[data-testid="stHorizontalBlock"] {
     max-width: 1100px;
     margin: 0 auto !important;
     padding: 0 48px !important;
-}
-/* WIP card variant */
-.proj-card-wip {
-    background: #0f1318;
-    border: 1px solid #1e2730;
-    border-radius: 8px;
-    padding: 20px;
-    transition: all 0.2s;
-}
-.proj-card-wip:hover {
-    border-color: #92600a;
-    background: rgba(245,158,11,0.04);
-}
-/* WIP card top row: name left, badge right — inline flex, no absolute positioning */
-.proj-card-wip-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 37px;
-}
-.proj-badge-wip {
-    font-size: 9px;
-    padding: 2px 7px;
-    border-radius: 3px;
-    background: rgba(245,158,11,0.2);
-    color: #f59e0b;
-    border: 1px solid #92600a;
-    white-space: nowrap;
-    flex-shrink: 0;
 }
 </style>
 <div class="projects-outer" id="projects">
@@ -736,7 +815,7 @@ with col3:
     st.markdown("""
     <div class="proj-card">
       <div class="proj-card-header">
-        <div class="proj-name">Parking Guidance System</div>
+        <div class="proj-name" style="margin-bottom:0">Parking Guidance System</div>
         <span class="proj-badge method-post">Full Stack</span>
       </div>
       <div class="proj-desc">Full-stack parking app with React.js frontend and Python backend. Automates vehicle GPS retrieval and emails coordinates to users. 100% mobile/desktop responsive, 50% reduction in search effort.</div>
@@ -750,7 +829,7 @@ with col3:
 with col4:
     st.markdown("""
     <div class="proj-card-wip">
-      <div class="proj-card-wip-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
         <div class="proj-name amber" style="margin-bottom:0">QuerySpy</div>
         <span class="proj-badge-wip">WIP</span>
       </div>
@@ -769,12 +848,9 @@ st.markdown('<div class="projects-bottom-border"></div>', unsafe_allow_html=True
 st.markdown("""
 <div class="section-wrap" id="skills">
   <div class="section-header">
-    <div class="endpoint-label">
-      <span class="method-get">GET</span> /skills
-    </div>
+    <div class="endpoint-label"><span class="method-get">GET</span> /skills</div>
     <div class="section-line"></div>
   </div>
-
   <div class="skills-grid">
     <div class="skill-group">
       <div class="skill-group-label">// Languages</div>
@@ -835,44 +911,11 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# ─── EDUCATION ───────────────────────────────────────────────────────────────
+# ─── EDUCATION ────────────────────────────────────────────────────────────────
 st.markdown("""
-<style>
-.edu-card {
-    background: #0f1318;
-    border: 1px solid #1e2730;
-    border-left: 3px solid #22d3a0;
-    border-radius: 8px;
-    padding: 22px 26px;
-    margin-bottom: 14px;
-    transition: transform 0.2s;
-}
-.edu-card:hover { transform: translateX(4px); }
-.edu-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-.edu-degree {
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    color: #e8edf5;
-    margin-bottom: 4px;
-}
-.edu-school { font-size: 11px; color: #22d3a0; letter-spacing: 0.04em; margin-bottom: 6px; }
-.edu-meta { font-size: 11px; color: #6b7a8d; }
-.edu-gpa {
-    font-family: 'Syne', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    color: #22d3a0;
-    text-align: right;
-    line-height: 1;
-}
-.edu-gpa-label { font-size: 9px; color: #4a5568; text-transform: uppercase; letter-spacing: 0.08em; text-align: right; margin-top: 2px; }
-</style>
 <div class="section-wrap" id="education">
   <div class="section-header">
-    <div class="endpoint-label">
-      <span class="method-get">GET</span> /education
-    </div>
+    <div class="endpoint-label"><span class="method-get">GET</span> /education</div>
     <div class="section-line"></div>
   </div>
 
@@ -920,9 +963,7 @@ st.markdown("""
 st.markdown("""
 <div class="section-wrap" id="contact">
   <div class="section-header">
-    <div class="endpoint-label">
-      <span class="method-post">POST</span> /contact
-    </div>
+    <div class="endpoint-label"><span class="method-post">POST</span> /contact</div>
     <div class="section-line"></div>
   </div>
 
